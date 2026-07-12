@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHOOD — Сдайте экзамен, торгуйте капиталом до $100 000</title>
+  <meta name="description" content="KHOOD — платный торговый экзамен на демо-счёте из двух фаз. Сдавшие получают Счёт программы от $10 000 до $100 000 и вознаграждение до 90% торгового результата.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:   '#003153',
+            panel:  '#0D1B2A',
+            ivory:  '#FFFFF2',
+            gold:   '#C9A84C',
+            goldhi: '#E8C97A',
+            goldlo: '#8B6914',
+            ok:     '#1FA877'
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          borderRadius: {
+            btn: '6px',
+            card: '10px',
+            pnl: '14px'
+          },
+          screens: {
+            sm: '640px',
+            lg: '1024px',
+            xl: '1440px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::selection { background: #C9A84C; color: #0D1B2A; }
+
+    .h-hero { font-size: 34px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+    @media (min-width: 1024px) { .h-hero { font-size: 48px; line-height: 52px; } }
+
+    .caps { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* Едва заметный фоновый паттерн: точечная сетка + линии графика, opacity ≤6% */
+    .bg-pattern {
+      background-image: radial-gradient(rgba(255,255,242,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Плавное появление секций */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Аккордеон FAQ */
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .25s ease; }
+  </style>
+</head>
+
+<body class="bg-navy font-sans text-ivory antialiased">
+
+  <!-- ХЕДЕР -->
+  <header class="sticky top-0 z-50 border-b border-goldlo/30 bg-navy/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="#" aria-label="KHOOD — на главную">
+        <img src="./logo.png" alt="KHOOD" class="h-7 w-auto">
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
+        <a href="#как-это-работает" class="text-sm text-ivory/70 transition-colors hover:text-ivory">Как это работает</a>
+        <a href="#параметры" class="text-sm text-ivory/70 transition-colors hover:text-ivory">Параметры</a>
+        <a href="#тарифы" class="text-sm text-ivory/70 transition-colors hover:text-ivory">Тарифы</a>
+        <a href="#faq" class="text-sm text-ivory/70 transition-colors hover:text-ivory">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden rounded-btn border border-goldlo px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-goldhi sm:inline-block">Войти</a>
+        <a href="#тарифы" class="rounded-btn bg-gold px-4 py-2 text-sm font-bold text-panel transition-colors hover:bg-goldhi">Начать экзамен</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="bg-pattern relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-24">
+
+        <div class="reveal">
+          <p class="caps text-gold">Учись. Сдай. Торгуй.</p>
+          <h1 class="h-hero mt-4">Сдайте экзамен — торгуйте капиталом до <span class="whitespace-nowrap font-mono">$100 000</span></h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-ivory/70">Четыре тарифа, счета от <span class="font-mono text-sm">$10 000</span> до <span class="font-mono text-sm">$100 000</span>, вознаграждение до <span class="font-mono text-sm">90%</span> торгового результата.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#тарифы" class="rounded-btn bg-gold px-6 py-3 text-center text-sm font-bold text-panel transition-colors hover:bg-goldhi">Выбрать тариф</a>
+            <a href="#как-это-работает" class="rounded-btn border border-goldlo px-6 py-3 text-center text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-goldhi">Как это работает</a>
+          </div>
+        </div>
+
+        <!-- Мокап карточки счёта -->
+        <div class="reveal relative">
+          <div class="absolute inset-0 -z-0 mx-auto my-auto h-3/4 w-3/4 rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
+          <div class="relative rounded-pnl border border-goldlo/40 bg-panel p-6 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="caps text-ivory/70">Счёт программы</span>
+              <span class="rounded-btn border border-ok/40 px-2 py-1 text-xs font-semibold text-ok">Активен</span>
+            </div>
+
+            <p class="mt-4 font-mono text-4xl font-bold tracking-tight">$25 000</p>
+            <p class="mt-1 text-sm text-ivory/70">Баланс демо-счёта · Фаза 1</p>
+
+            <!-- Мини-график -->
+            <svg viewBox="0 0 320 90" class="mt-6 w-full" role="img" aria-label="Кривая доходности счёта">
+              <polyline points="0,72 30,66 55,70 85,54 110,58 140,44 170,50 200,36 235,40 265,26 295,30 320,18"
+                        fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="0" y1="86" x2="320" y2="86" stroke="#8B6914" stroke-width="1" opacity="0.5"/>
+            </svg>
+
+            <!-- Прогресс фазы -->
+            <div class="mt-6">
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="text-ivory/70">Цель фазы</span>
+                <span class="font-mono font-bold">8%</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-navy">
+                <div class="h-full w-3/5 rounded-full bg-gold"></div>
+              </div>
+            </div>
+
+            <!-- Бейджи-факты -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="rounded-btn border border-goldlo/50 px-3 py-1.5 text-xs font-semibold text-ivory/70">XAUUSD и мультиактивы</span>
+              <span class="rounded-btn border border-goldlo/50 px-3 py-1.5 text-xs font-semibold text-ivory/70">Вознаграждение до <span class="font-mono">90%</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ПОЛОСА ФАКТОВ -->
+    <section class="border-y border-goldlo/30 bg-panel">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-4">
+        <div class="reveal text-center">
+          <p class="font-mono text-2xl font-bold lg:text-3xl">$10K–$100K</p>
+          <p class="mt-2 text-sm text-ivory/70">Размер счёта программы</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-mono text-2xl font-bold lg:text-3xl">до 90%</p>
+          <p class="mt-2 text-sm text-ivory/70">Вознаграждение от результата</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-mono text-2xl font-bold lg:text-3xl">2 фазы</p>
+          <p class="mt-2 text-sm text-ivory/70">Структура экзамена</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-mono text-2xl font-bold lg:text-3xl">от 4</p>
+          <p class="mt-2 text-sm text-ivory/70">Минимум торговых дней</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК ЭТО РАБОТАЕТ -->
+    <section id="как-это-работает" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+      <div class="reveal max-w-2xl">
+        <p class="caps text-gold">Три шага</p>
+        <h2 class="mt-3 text-[32px] font-extrabold leading-tight">Как это работает</h2>
+        <p class="mt-4 text-ivory/70">Докажите навык на демо-счёте — получите допуск к капиталу программы.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="reveal rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-11 w-11 items-center justify-center rounded-card border border-goldlo/50 text-gold">
+              <!-- clipboard-check -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            </span>
+            <span class="font-mono text-sm font-bold text-goldlo">01</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-bold">Экзамен</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ivory/70">Две фазы на демо-счёте: цель <span class="font-mono">8%</span> в первой фазе и <span class="font-mono">5%</span> во второй. Правила риска действуют на всём протяжении экзамена.</p>
+        </div>
+
+        <div class="reveal rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-11 w-11 items-center justify-center rounded-card border border-goldlo/50 text-gold">
+              <!-- key -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </span>
+            <span class="font-mono text-sm font-bold text-goldlo">02</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-bold">Допуск</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ivory/70">После сдачи обеих фаз вы получаете статус Участника и Счёт программы выбранного размера — от <span class="font-mono">$10 000</span> до <span class="font-mono">$100 000</span>.</p>
+        </div>
+
+        <div class="reveal rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-11 w-11 items-center justify-center rounded-card border border-goldlo/50 text-gold">
+              <!-- wallet -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </span>
+            <span class="font-mono text-sm font-bold text-goldlo">03</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-bold">Вознаграждение</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ivory/70">Вы получаете до <span class="font-mono">90%</span> торгового результата на Счёте программы. Доля зависит от выбранного тарифа.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПАРАМЕТРЫ ЭКЗАМЕНА -->
+    <section id="параметры" class="scroll-mt-20 border-y border-goldlo/30 bg-panel/40">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <div class="reveal max-w-2xl">
+          <p class="caps text-gold">Правила одинаковы для всех</p>
+          <h2 class="mt-3 text-[32px] font-extrabold leading-tight">Параметры экзамена</h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- target -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">8%</p>
+            <p class="mt-2 text-sm text-ivory/70">Цель Фазы 1</p>
+          </div>
+
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- crosshair -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">5%</p>
+            <p class="mt-2 text-sm text-ivory/70">Цель Фазы 2</p>
+          </div>
+
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- shield -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">4%</p>
+            <p class="mt-2 text-sm text-ivory/70">Дневной лимит потерь</p>
+          </div>
+
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- trending-down -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">8%</p>
+            <p class="mt-2 text-sm text-ivory/70">Максимальная просадка (статическая)</p>
+          </div>
+
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- calendar -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">4</p>
+            <p class="mt-2 text-sm text-ivory/70">Минимум торговых дней</p>
+          </div>
+
+          <div class="reveal rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="text-gold">
+              <!-- percent -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            </span>
+            <p class="mt-4 font-mono text-3xl font-bold">до 90%</p>
+            <p class="mt-2 text-sm text-ivory/70">Вознаграждение от результата</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАРИФЫ -->
+    <section id="тарифы" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+      <div class="reveal max-w-2xl">
+        <p class="caps text-gold">Один экзамен — четыре размера счёта</p>
+        <h2 class="mt-3 text-[32px] font-extrabold leading-tight">Тарифы</h2>
+        <p class="mt-4 text-ivory/70">Правила экзамена одинаковы во всех тарифах. Отличаются размер Счёта программы, стоимость и доля вознаграждения.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+
+        <!-- Starter -->
+        <div class="reveal flex flex-col rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <p class="caps text-ivory/70">Starter</p>
+          <p class="mt-4 font-mono text-3xl font-bold">$10 000</p>
+          <p class="mt-1 text-sm text-ivory/70">Счёт программы</p>
+          <div class="mt-6 space-y-3 border-t border-goldlo/30 pt-6 text-sm">
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Стоимость экзамена</span><span class="font-mono font-bold">$99</span></div>
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Вознаграждение</span><span class="font-mono font-bold">80%</span></div>
+          </div>
+          <a href="https://t.me/khood_robot" class="mt-6 block rounded-btn border border-goldlo px-4 py-2.5 text-center text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-goldhi">Выбрать</a>
+        </div>
+
+        <!-- Core -->
+        <div class="reveal flex flex-col rounded-pnl border-2 border-gold bg-panel p-6">
+          <p class="caps text-gold">Core</p>
+          <p class="mt-4 font-mono text-3xl font-bold">$25 000</p>
+          <p class="mt-1 text-sm text-ivory/70">Счёт программы</p>
+          <div class="mt-6 space-y-3 border-t border-goldlo/30 pt-6 text-sm">
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Стоимость экзамена</span><span class="font-mono font-bold">$199</span></div>
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Вознаграждение</span><span class="font-mono font-bold">85%</span></div>
+          </div>
+          <a href="https://t.me/khood_robot" class="mt-6 block rounded-btn bg-gold px-4 py-2.5 text-center text-sm font-bold text-panel transition-colors hover:bg-goldhi">Выбрать</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="reveal flex flex-col rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <p class="caps text-ivory/70">Pro</p>
+          <p class="mt-4 font-mono text-3xl font-bold">$50 000</p>
+          <p class="mt-1 text-sm text-ivory/70">Счёт программы</p>
+          <div class="mt-6 space-y-3 border-t border-goldlo/30 pt-6 text-sm">
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Стоимость экзамена</span><span class="font-mono font-bold">$349</span></div>
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Вознаграждение</span><span class="font-mono font-bold">85%</span></div>
+          </div>
+          <a href="https://t.me/khood_robot" class="mt-6 block rounded-btn border border-goldlo px-4 py-2.5 text-center text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-goldhi">Выбрать</a>
+        </div>
+
+        <!-- Elite -->
+        <div class="reveal flex flex-col rounded-pnl border border-goldlo/30 bg-panel p-6">
+          <p class="caps text-ivory/70">Elite</p>
+          <p class="mt-4 font-mono text-3xl font-bold">$100 000</p>
+          <p class="mt-1 text-sm text-ivory/70">Счёт программы</p>
+          <div class="mt-6 space-y-3 border-t border-goldlo/30 pt-6 text-sm">
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Стоимость экзамена</span><span class="font-mono font-bold">$499</span></div>
+            <div class="flex items-baseline justify-between"><span class="text-ivory/70">Вознаграждение</span><span class="font-mono font-bold">90%</span></div>
+          </div>
+          <a href="https://t.me/khood_robot" class="mt-6 block rounded-btn border border-goldlo px-4 py-2.5 text-center text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-goldhi">Выбрать</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ВКЛЮЧЕНО В КАЖДЫЙ ТАРИФ -->
+    <section class="border-y border-goldlo/30 bg-panel/40">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <div class="reveal max-w-2xl">
+          <h2 class="text-[32px] font-extrabold leading-tight">Включено в каждый тариф</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="reveal flex items-start gap-4 rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full border border-ok/50 text-ok">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold">Торговля на новостях</h3>
+              <p class="mt-1 text-sm text-ivory/70">Ограничений на торговлю в периоды публикаций нет.</p>
+            </div>
+          </div>
+
+          <div class="reveal flex items-start gap-4 rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full border border-ok/50 text-ok">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold">Советники (EA)</h3>
+              <p class="mt-1 text-sm text-ivory/70">Использование торговых советников разрешено.</p>
+            </div>
+          </div>
+
+          <div class="reveal flex items-start gap-4 rounded-card border border-goldlo/30 bg-panel p-6">
+            <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full border border-ok/50 text-ok">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold">Удержание позиций</h3>
+              <p class="mt-1 text-sm text-ivory/70">Позиции можно держать через ночь и выходные.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+      <div class="reveal">
+        <p class="caps text-gold">Вопросы и ответы</p>
+        <h2 class="mt-3 text-[32px] font-extrabold leading-tight">FAQ</h2>
+      </div>
+
+      <div class="mt-10 space-y-4">
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            Как устроен экзамен
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">Экзамен состоит из двух фаз на демо-счёте. Цель Фазы 1 — <span class="font-mono">8%</span>, цель Фазы 2 — <span class="font-mono">5%</span>. На обеих фазах действуют дневной лимит потерь <span class="font-mono">4%</span>, максимальная просадка <span class="font-mono">8%</span> и минимум <span class="font-mono">4</span> торговых дня. Ограничений по времени прохождения нет.</p>
+        </details>
+
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            Что происходит после сдачи экзамена
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">После сдачи обеих фаз вы получаете статус Участника и Счёт программы того размера, который соответствует выбранному тарифу. Торговый результат на этом счёте является базой для расчёта вашего вознаграждения.</p>
+        </details>
+
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            Когда возможна первая выплата
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">Первая выплата доступна не ранее чем через <span class="font-mono">14</span> календарных дней после первой сделки на Счёте программы при прибыли от <span class="font-mono">5%</span>. Последующие выплаты выполняются по запросу. Способ выплаты соответствует способу оплаты.</p>
+        </details>
+
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            На какой платформе проходит торговля
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">На старте программа работает на платформе cTrader. Доступны золото (XAUUSD) и мультиактивные инструменты.</p>
+        </details>
+
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            Как оплатить экзамен
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">Доступны международные карты, локальные карты и криптовалюта — способы равнозначны. Способ выплаты вознаграждения соответствует способу оплаты.</p>
+        </details>
+
+        <details class="reveal group rounded-card border border-goldlo/30 bg-panel">
+          <summary class="flex items-center justify-between gap-4 p-6 font-semibold">
+            Что будет при нарушении правил
+            <svg class="faq-chevron flex-none text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="px-6 pb-6 text-sm leading-relaxed text-ivory/70">Нарушение дневного лимита потерь или максимальной просадки означает, что экзамен не сдан. Вы можете приобрести новый экзамен и пройти его заново.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA-БАННЕР -->
+    <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-24">
+      <div class="bg-pattern reveal relative overflow-hidden rounded-pnl border border-gold/60 bg-panel px-6 py-12 text-center lg:py-16">
+        <p class="caps text-gold">Учись. Сдай. Торгуй.</p>
+        <h2 class="mt-3 text-[32px] font-extrabold leading-tight">Начните с экзамена</h2>
+        <p class="mx-auto mt-4 max-w-md text-ivory/70">Докажите навык на демо-счёте — получите допуск к капиталу до <span class="font-mono text-sm">$100 000</span>.</p>
+        <a href="https://t.me/khood_robot" class="mt-8 inline-block rounded-btn bg-gold px-8 py-3 text-sm font-bold text-panel transition-colors hover:bg-goldhi">Начать экзамен →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="border-t border-goldlo/30 bg-panel">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div>
+          <img src="./logo.png" alt="KHOOD" class="h-7 w-auto">
+          <p class="mt-4 text-sm text-ivory/70">Учись. Сдай. Торгуй.</p>
+        </div>
+
+        <nav aria-label="Документы">
+          <p class="caps text-ivory/70">Документы</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="#" class="text-ivory/70 transition-colors hover:text-ivory">Условия использования</a></li>
+            <li><a href="#" class="text-ivory/70 transition-colors hover:text-ivory">Политика конфиденциальности</a></li>
+            <li><a href="#" class="text-ivory/70 transition-colors hover:text-ivory">Политика возврата средств</a></li>
+            <li><a href="#" class="text-ivory/70 transition-colors hover:text-ivory">Политика против мошенничества</a></li>
+            <li><a href="#" class="text-ivory/70 transition-colors hover:text-ivory">Правила челленджа</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="caps text-ivory/70">О рисках</p>
+          <!-- TODO: финальный текст из KHOOD_Public_Policies_RU -->
+          <p class="mt-4 text-sm leading-relaxed text-ivory/60">Торговля на финансовых рынках связана с риском. Экзамен и Счёт программы проводятся на демо-средствах; участие не гарантирует результата. Вознаграждение зависит от торгового результата и соблюдения правил программы.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-goldlo/30 pt-6 text-sm text-ivory/60">
+        KHOOD FINTECH FZCO · khood.capital
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+
+</body>
+</html>
